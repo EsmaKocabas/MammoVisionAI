@@ -199,7 +199,8 @@ export default function AnalysesPage() {
                       </td>
                       <td>
                         <span className="date-text">
-                          {item.image?.laterality || 'Bilateral'} • {item.image?.view_position || 'MLO'}
+                          {item.image?.laterality || 'Bilateral'}
+                          {item.image?.view_position ? ` • ${item.image.view_position}` : ''}
                         </span>
                       </td>
                       <td>

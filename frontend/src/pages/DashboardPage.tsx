@@ -46,7 +46,6 @@ export default function DashboardPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [filePreview, setFilePreview] = useState<string | null>(null);
   const [laterality, setLaterality] = useState<'Sol' | 'Sağ' | 'İkili'>('Sol');
-  const [viewPosition, setViewPosition] = useState<string>('MLO');
   const [acquisitionDate, setAcquisitionDate] = useState<string>(() => {
     return new Date().toISOString().split('T')[0];
   });
@@ -236,7 +235,6 @@ export default function DashboardPage() {
       formData.append('image', selectedFile);
       formData.append('patient_id', selectedPatientId);
       formData.append('laterality', laterality);
-      formData.append('view_position', viewPosition);
       if (acquisitionDate) {
         formData.append('acquisition_date', acquisitionDate);
       }
@@ -641,7 +639,7 @@ export default function DashboardPage() {
               )}
             </div>
 
-            {/* Çekim Detayları (Grid: Lateralite & Pozisyon) */}
+            {/* Çekim Detayları (Grid: Lateralite & Tarih) */}
             <div className="form-grid-2" style={{ marginBottom: 18 }}>
               <div className="form-group">
                 <label>Meme Yönü (Lateralite)</label>
@@ -657,22 +655,6 @@ export default function DashboardPage() {
               </div>
 
               <div className="form-group">
-                <label>Pozisyon Açısı</label>
-                <select
-                  value={viewPosition}
-                  onChange={(e) => setViewPosition(e.target.value)}
-                  disabled={isAnalyzing}
-                >
-                  <option value="MLO">MLO (Mediyo-Lateral Oblik)</option>
-                  <option value="CC">CC (Kraniyo-Kaudal)</option>
-                  <option value="Diğer">Diğer Pozisyon</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Tarih ve Cihaz Bilgisi (Grid) */}
-            <div className="form-grid-2" style={{ marginBottom: 20 }}>
-              <div className="form-group">
                 <label>Çekim Tarihi</label>
                 <input
                   type="date"
@@ -681,7 +663,10 @@ export default function DashboardPage() {
                   disabled={isAnalyzing}
                 />
               </div>
+            </div>
 
+            {/* Cihaz Bilgisi */}
+            <div style={{ marginBottom: 20 }}>
               <div className="form-group">
                 <label>Cihaz Modeli (Opsiyonel)</label>
                 <input
